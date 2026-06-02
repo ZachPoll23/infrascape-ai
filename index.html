@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infrascape.AI — Your Workflow. Automated.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue: #006DB6;
+      --blue-dark: #00527A;
+      --blue-light: #E8F4FB;
+      --grey-light: #E8E8E8;
+      --grey-mid: #9E9E9E;
+      --grey-dark: #4A4A4A;
+      --black: #111111;
+      --red: #C0392B;
+      --white: #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--white);
+      color: var(--black);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: var(--white);
+      border-bottom: 1px solid var(--grey-light);
+      padding: 0 48px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 22px;
+      letter-spacing: 2px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+    .logo-infra { font-weight: 200; color: var(--black); }
+    .logo-scape { font-weight: 900; color: var(--blue); }
+
+    .nav-cta {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--white);
+      background: var(--blue);
+      border: none;
+      padding: 10px 20px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--blue-dark); }
+
+    /* HERO */
+    .hero {
+      background: var(--blue);
+      padding: 140px 48px 100px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--black);
+    }
+
+    .hero-eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 20px;
+    }
+
+    .hero-headline {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(52px, 8vw, 96px);
+      color: var(--white);
+      line-height: 0.95;
+      margin-bottom: 28px;
+      max-width: 800px;
+    }
+
+    .hero-body {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.85);
+      max-width: 520px;
+      line-height: 1.7;
+      margin-bottom: 40px;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--blue);
+      background: var(--white);
+      padding: 16px 32px;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+    .hero-cta:hover { background: var(--grey-light); }
+
+    .hero-tagline {
+      position: absolute;
+      bottom: 40px;
+      right: 48px;
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+    }
+
+    /* SECTIONS */
+    section { padding: 80px 48px; }
+
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--grey-mid);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 42px;
+      color: var(--black);
+      margin-bottom: 48px;
+    }
+
+    /* PROBLEM */
+    .problem { background: var(--grey-light); }
+
+    .problem-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      max-width: 900px;
+    }
+
+    .problem-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 20px;
+      background: var(--white);
+    }
+
+    .problem-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--red);
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+
+    .problem-text {
+      font-size: 14px;
+      color: var(--grey-dark);
+      line-height: 1.5;
+    }
+
+    /* SOLUTION */
+    .solution { background: var(--white); }
+
+    .solution-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      max-width: 900px;
+    }
+
+    .solution-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 20px;
+      background: var(--blue-light);
+      border: 1px solid var(--blue);
+    }
+
+    .solution-check {
+      color: var(--blue);
+      font-size: 16px;
+      font-weight: 700;
+      margin-top: 1px;
+      flex-shrink: 0;
+    }
+
+    .solution-text {
+      font-size: 14px;
+      color: var(--grey-dark);
+      line-height: 1.5;
+    }
+
+    /* HOW IT WORKS */
+    .how { background: var(--grey-light); }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .step-card {
+      background: var(--white);
+      border-top: 3px solid var(--blue);
+      padding: 28px 24px;
+    }
+
+    .step-number {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 48px;
+      color: var(--grey-light);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .step-title {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .step-desc {
+      font-size: 13px;
+      color: var(--grey-dark);
+      line-height: 1.6;
+    }
+
+    /* PRODUCT SPOTLIGHT */
+    .product { background: var(--white); }
+
+    .product-card {
+      background: var(--blue);
+      padding: 48px;
+      max-width: 800px;
+      position: relative;
+    }
+
+    .product-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--black);
+    }
+
+    .product-eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 16px;
+    }
+
+    .product-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 36px;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+
+    .product-desc {
+      font-size: 15px;
+      color: rgba(255,255,255,0.85);
+      line-height: 1.7;
+      font-weight: 300;
+      max-width: 560px;
+    }
+
+    /* PRICING */
+    .pricing { background: var(--grey-light); }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      max-width: 700px;
+    }
+
+    .pricing-card {
+      background: var(--white);
+      border: 1.5px solid var(--grey-light);
+      padding: 36px 32px;
+      position: relative;
+    }
+
+    .pricing-card.featured {
+      background: var(--blue-light);
+      border: 2px solid var(--blue);
+    }
+
+    .popular-badge {
+      position: absolute;
+      top: -1px; right: 24px;
+      background: var(--blue);
+      color: var(--white);
+      font-family: 'DM Mono', monospace;
+      font-size: 8px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 5px 10px;
+    }
+
+    .tier-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--grey-mid);
+      margin-bottom: 12px;
+    }
+
+    .price-figure {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 56px;
+      color: var(--black);
+      line-height: 1;
+    }
+
+    .price-period {
+      font-size: 13px;
+      color: var(--grey-mid);
+      margin-bottom: 4px;
+    }
+
+    .price-setup {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      color: var(--grey-mid);
+      margin-bottom: 24px;
+    }
+
+    .price-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .price-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--grey-dark);
+    }
+
+    .price-arrow {
+      color: var(--blue);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* ROI BAR */
+    .roi {
+      background: var(--black);
+      padding: 60px 48px;
+    }
+
+    .roi-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 32px;
+    }
+
+    .roi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px;
+      max-width: 700px;
+    }
+
+    .roi-number {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 56px;
+      color: var(--blue);
+      line-height: 1;
+    }
+
+    .roi-desc {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-top: 8px;
+    }
+
+    /* CTA FOOTER */
+    .cta-section {
+      padding: 80px 48px;
+      background: var(--white);
+      border-top: 3px solid var(--black);
+    }
+
+    .cta-headline {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 48px;
+      color: var(--black);
+      margin-bottom: 16px;
+    }
+
+    .cta-body {
+      font-size: 15px;
+      color: var(--grey-dark);
+      font-weight: 300;
+      margin-bottom: 36px;
+      max-width: 480px;
+      line-height: 1.7;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--white);
+      background: var(--blue);
+      padding: 16px 32px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover { background: var(--blue-dark); }
+
+    .btn-secondary {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--black);
+      background: transparent;
+      padding: 16px 32px;
+      text-decoration: none;
+      border: 1.5px solid var(--black);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-secondary:hover { background: var(--grey-light); }
+
+    /* FOOTER */
+    footer {
+      background: var(--black);
+      padding: 32px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: gap;
+    }
+
+    .footer-logo .logo-infra { color: var(--white); }
+
+    .footer-contact {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    .footer-tagline {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.25);
+    }
+
+    /* FADE IN */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 0 24px; }
+      .hero { padding: 120px 24px 80px; }
+      section { padding: 60px 24px; }
+      .problem-grid, .solution-grid, .pricing-grid { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: 1fr 1fr; }
+      .roi-grid { grid-template-columns: 1fr; gap: 32px; }
+      .cta-section { padding: 60px 24px; }
+      footer { padding: 24px; flex-direction: column; gap: 16px; text-align: center; }
+      .hero-tagline { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="logo">
+      <span class="logo-infra">INFRA</span><span class="logo-scape">SCAPE</span>
+    </a>
+    <a href="mailto:zach@infrascape.ai" class="nav-cta">Book a Call</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="hero-eyebrow">AI-Powered Business Systems</p>
+    <h1 class="hero-headline">Stop Paying People<br>To Do Robot Work.</h1>
+    <p class="hero-body">Infrascape.AI builds custom automation systems for contractors and service businesses. We eliminate the admin overhead so your team can focus on the work that actually moves the needle.</p>
+    <a href="mailto:zach@infrascape.ai" class="hero-cta">Book a Free Discovery Call</a>
+    <span class="hero-tagline">Your Workflow. Automated.</span>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="problem">
+    <div class="fade-in">
+      <p class="section-label">The Problem</p>
+      <h2 class="section-title">Where Your Team Is Losing Time</h2>
+      <div class="problem-grid">
+        <div class="problem-item">
+          <div class="problem-dot"></div>
+          <p class="problem-text">Chasing emails and following up on things that should have been automatic weeks ago</p>
+        </div>
+        <div class="problem-item">
+          <div class="problem-dot"></div>
+          <p class="problem-text">Logging documents and data manually across multiple systems</p>
+        </div>
+        <div class="problem-item">
+          <div class="problem-dot"></div>
+          <p class="problem-text">Cross-referencing spreadsheets to track project status and submittals</p>
+        </div>
+        <div class="problem-item">
+          <div class="problem-dot"></div>
+          <p class="problem-text">Your best people spending half their day on admin instead of the actual job</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUTION -->
+  <section class="solution">
+    <div class="fade-in">
+      <p class="section-label">The Solution</p>
+      <h2 class="section-title">What We Build For You</h2>
+      <div class="solution-grid">
+        <div class="solution-item">
+          <span class="solution-check">✓</span>
+          <p class="solution-text">Custom AI workflows mapped to how your team already works — no new software to learn</p>
+        </div>
+        <div class="solution-item">
+          <span class="solution-check">✓</span>
+          <p class="solution-text">Automated document intake, tracking, and reporting running in the background</p>
+        </div>
+        <div class="solution-item">
+          <span class="solution-check">✓</span>
+          <p class="solution-text">Follow-up sequences and status updates that happen without anyone touching them</p>
+        </div>
+        <div class="solution-item">
+          <span class="solution-check">✓</span>
+          <p class="solution-text">Systems built for construction, contracting, and service businesses specifically</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how">
+    <div class="fade-in">
+      <p class="section-label">How It Works</p>
+      <h2 class="section-title">Simple Process. Real Results.</h2>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">01</div>
+          <div class="step-title">Discovery Call</div>
+          <p class="step-desc">We map your current workflow and identify exactly where your team is losing time to repetitive tasks.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">02</div>
+          <div class="step-title">System Design</div>
+          <p class="step-desc">We design an automation system built around how your team already works — no behavior change required.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">03</div>
+          <div class="step-title">Build & Deploy</div>
+          <p class="step-desc">We build and deploy the system. Your team doesn't need to do anything differently on day one.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">04</div>
+          <div class="step-title">Ongoing Support</div>
+          <p class="step-desc">We monitor, adjust, and expand the system as your business grows and your needs change.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCT SPOTLIGHT -->
+  <section class="product">
+    <div class="fade-in">
+      <p class="section-label">First Product</p>
+      <h2 class="section-title">Built For Construction Teams</h2>
+      <div class="product-card">
+        <p class="product-eyebrow">Submittal & Shop Drawing Automation</p>
+        <h3 class="product-title">The Admin Your PM Shouldn't Be Doing</h3>
+        <p class="product-desc">Our first system automates the entire shop drawing and submittal management process — intake, tracking, revision verification, and reporting. All automated. All running in the background while your team does real work. Built specifically for general contractors, custom home builders, and subcontractors.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROI BAR -->
+  <div class="roi">
+    <p class="roi-label">Why It Matters</p>
+    <div class="roi-grid">
+      <div>
+        <div class="roi-number">10+</div>
+        <p class="roi-desc">Hours saved per week per PM</p>
+      </div>
+      <div>
+        <div class="roi-number">Zero</div>
+        <p class="roi-desc">New software for your team to learn</p>
+      </div>
+      <div>
+        <div class="roi-number">Day 1</div>
+        <p class="roi-desc">Results from deployment</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRICING -->
+  <section class="pricing">
+    <div class="fade-in">
+      <p class="section-label">Pricing</p>
+      <h2 class="section-title">Straightforward. No Surprises.</h2>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <p class="tier-label">Starter</p>
+          <div class="price-figure">$499</div>
+          <p class="price-period">per month</p>
+          <p class="price-setup">+ $1,500 one-time setup fee</p>
+          <ul class="price-features">
+            <li class="price-feature"><span class="price-arrow">→</span> Up to 3 active projects</li>
+            <li class="price-feature"><span class="price-arrow">→</span> Submittal & shop drawing automation</li>
+            <li class="price-feature"><span class="price-arrow">→</span> Ongoing support & adjustments</li>
+          </ul>
+        </div>
+        <div class="pricing-card featured">
+          <div class="popular-badge">Most Popular</div>
+          <p class="tier-label">Growth</p>
+          <div class="price-figure">$899</div>
+          <p class="price-period">per month</p>
+          <p class="price-setup">+ $2,000 one-time setup fee</p>
+          <ul class="price-features">
+            <li class="price-feature"><span class="price-arrow">→</span> Unlimited active projects</li>
+            <li class="price-feature"><span class="price-arrow">→</span> Full workflow automation suite</li>
+            <li class="price-feature"><span class="price-arrow">→</span> Priority support & system expansion</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="fade-in">
+      <h2 class="cta-headline">Ready To Get Your Team's Time Back?</h2>
+      <p class="cta-body">Book a free 30-minute discovery call. We'll map your current workflow, identify where you're losing time, and tell you exactly what we'd build — no commitment required.</p>
+      <div class="cta-buttons">
+        <a href="mailto:zach@infrascape.ai" class="btn-primary">Book a Free Call</a>
+        <a href="mailto:zach@infrascape.ai" class="btn-secondary">zach@infrascape.ai</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <a href="#" class="logo footer-logo">
+      <span class="logo-infra">INFRA</span><span class="logo-scape">SCAPE</span>
+    </a>
+    <span class="footer-tagline">Your Workflow. Automated.</span>
+    <a href="mailto:zach@infrascape.ai" class="footer-contact">zach@infrascape.ai</a>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
